@@ -5,7 +5,7 @@
 # The crate comes from crates.io, so this build is self-contained.
 # Base images are pinned by digest (Scorecard Pinned-Dependencies); the tag is
 # kept so Dependabot's docker updater refreshes both the tag and the digest.
-FROM rust:1.97-bookworm@sha256:77fac8b98f9f46062bb680b6d25d5bcaabfc400143952ebc572e924bcbedc3fa AS build
+FROM rust:1.99-bookworm@sha256:e6f2cff35d0f309acf8433b4f05878ed77092602c5065cc81801177da0bb3a9c AS build
 RUN apt-get update && apt-get install -y --no-install-recommends protobuf-compiler libprotobuf-dev \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
@@ -13,7 +13,7 @@ COPY . .
 RUN cargo build --release
 
 # Runtime: distroless, nothing but the 2 MB binary and the genesis block.
-FROM gcr.io/distroless/cc-debian12@sha256:7ee09f36862efbdbf70422db263e411c2618409ca46faa555bd5b636155307df
+FROM gcr.io/distroless/cc-debian12@sha256:e5d81ddde149641e2a9ba55be4545bc125c67de07508b03ba4c22e6eb0ded5aa
 COPY --from=build /src/target/release/hiero-verify-fn /hiero-verify-fn
 COPY bootstrap/genesis-cn-0.73-tss.blk.gz /genesis.blk.gz
 ENV BOOTSTRAP_BLOCK=/genesis.blk.gz
