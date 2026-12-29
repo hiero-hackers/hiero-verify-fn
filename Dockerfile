@@ -5,7 +5,7 @@
 # The crate comes from crates.io, so this build is self-contained.
 # Base images are pinned by digest (Scorecard Pinned-Dependencies); the tag is
 # kept so Dependabot's docker updater refreshes both the tag and the digest.
-FROM rust:1.99-bookworm@sha256:e6f2cff35d0f309acf8433b4f05878ed77092602c5065cc81801177da0bb3a9c AS build
+FROM rust:1.100-bookworm@sha256:ee8a3230f0354f37138a93947f3e75893448215e160623e125340aa2da114b1d AS build
 RUN apt-get update && apt-get install -y --no-install-recommends protobuf-compiler libprotobuf-dev \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
